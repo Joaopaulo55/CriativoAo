@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrAo - Gerenciamento CriativoAo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="login-container" id="login-container">
+        <div class="login-box">
+            <h1>CrAo</h1>
+            <p>Sistema de Gerenciamento do CriativoAo</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Nome de Usuário</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn-login">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="dashboard-container" id="dashboard-container" style="display: none;">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>CrAo</h2>
+                <p id="user-role-display">Admin</p>
+            </div>
+            <div class="sidebar-menu">
+                <ul>
+                    <li class="active" data-section="dashboard"><i class="fas fa-home"></i> Dashboard</li>
+                    <li data-section="obras"><i class="fas fa-book"></i> Minhas Obras</li>
+                    <li data-section="nova-obra" id="nova-obra-li"><i class="fas fa-plus-circle"></i> Nova Obra</li>
+                    <li data-section="usuarios" id="usuarios-li"><i class="fas fa-users"></i> Gerenciar Usuários</li>
+                    <li data-section="config"><i class="fas fa-cog"></i> Configurações</li>
+                    <li id="logout-btn"><i class="fas fa-sign-out-alt"></i> Sair</li>
+                </ul>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="top-bar">
+                <div class="search-box">
+                    <input type="text" placeholder="Pesquisar...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="user-info">
+                    <span id="username-display">Admin</span>
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-section" id="dashboard-section">
+                <h2>Dashboard</h2>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3>Obras Publicadas</h3>
+                        <p id="total-obras">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Capítulos</h3>
+                        <p id="total-capitulos">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Visitas</h3>
+                        <p id="total-visitas">0</p>
+                    </div>
+                </div>
+                <div class="recent-activity">
+                    <h3>Atividade Recente</h3>
+                    <ul id="activity-list">
+                        <!-- Atividades serão carregadas aqui -->
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="content-section" id="obras-section" style="display: none;">
+                <div class="section-header">
+                    <h2>Minhas Obras</h2>
+                    <button class="btn-primary" id="add-obra-btn">Adicionar Obra</button>
+                </div>
+                <div class="obras-grid" id="obras-grid">
+                    <!-- Obras serão carregadas aqui -->
+                </div>
+            </div>
+            
+            <div class="content-section" id="nova-obra-section" style="display: none;">
+                <h2>Criar Nova Obra</h2>
+                <form id="nova-obra-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="obra-titulo">Título da Obra</label>
+                            <input type="text" id="obra-titulo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="obra-tipo">Tipo de Obra</label>
+                            <select id="obra-tipo" required>
+                                <option value="LN">Light Novel</option>
+                                <option value="webtoon">Webtoon</option>
+                                <option value="manga">Mangá</option>
+                                <option value="comic">Comic</option>
+                                <option value="cartoon">Cartoon</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="obra-descricao">Descrição</label>
+                        <textarea id="obra-descricao" rows="4" required></textarea>
+                    </div>
+                   <div class="form-group">
+    <label for="obra-capa-url">URL da Capa (opcional se enviar arquivo)</label>
+    <input type="text" id="obra-capa-url" placeholder="https://...">
+</div>
+<div class="form-group">
+    <label for="obra-capa-file">Ou envie uma imagem</label>
+    <input type="file" id="obra-capa-file" accept="image/*">
+</div>
+                    <div class="form-group">
+                        <label for="obra-tags">Tags (separadas por vírgula)</label>
+                        <input type="text" id="obra-tags">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancel-obra-btn">Cancelar</button>
+                        <button type="submit" class="btn-primary">Criar Obra</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="content-section" id="usuarios-section" style="display: none;">
+                <div class="section-header">
+                    <h2>Gerenciar Usuários</h2>
+                    <button class="btn-primary" id="add-user-btn">Adicionar Usuário</button>
+                </div>
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Tipo</th>
+                            <th>Último Login</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table-body">
+                        <!-- Usuários serão carregados aqui -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="content-section" id="config-section" style="display: none;">
+                <h2>Configurações</h2>
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="profile">Perfil</button>
+                    <button class="tab-btn" data-tab="password">Senha</button>
+                    <button class="tab-btn" data-tab="settings">Configurações</button>
+                </div>
+                
+                <div class="tab-content active" id="profile-tab">
+                    <form id="profile-form">
+                        <div class="form-group">
+                            <label for="profile-name">Nome de Exibição</label>
+                            <input type="text" id="profile-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-avatar">Avatar (URL)</label>
+                            <input type="text" id="profile-avatar">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-bio">Biografia</label>
+                            <textarea id="profile-bio" rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Salvar Alterações</button>
+                    </form>
+                </div>
+                
+                <div class="tab-content" id="password-tab">
+                    <form id="password-form">
+                        <div class="form-group">
+                            <label for="current-password">Senha Atual</label>
+                            <input type="password" id="current-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-password">Nova Senha</label>
+                            <input type="password" id="new-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm-password">Confirmar Nova Senha</label>
+                            <input type="password" id="confirm-password" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Alterar Senha</button>
+                    </form>
+                </div>
+                
+                <div class="tab-content" id="settings-tab">
+                    <div class="form-group">
+                        <label for="theme-select">Tema</label>
+                        <select id="theme-select">
+                            <option value="dark">Escuro</option>
+                            <option value="light">Claro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="notifications">Notificações</label>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="email-notifications" checked>
+                            <label for="email-notifications">Receber notificações por email</label>
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="save-settings-btn">Salvar Configurações</button>
+                </div>
+            </div>
+            
+            <!-- Modal para gerenciamento de capítulos -->
+            <div class="modal" id="capitulos-modal" style="display: none;">
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <h2 id="modal-obra-title">Gerenciar Capítulos</h2>
+                    <div class="modal-body">
+                        <div class="capitulos-list" id="capitulos-list">
+                            <!-- Capítulos serão listados aqui -->
+                        </div>
+                        <button class="btn-primary" id="add-capitulo-btn">Adicionar Capítulo</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Modal para adicionar capítulo -->
+            <div class="modal" id="add-capitulo-modal" style="display: none;">
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <h2>Adicionar Novo Capítulo</h2>
+                    <div class="modal-body">
+                        <form id="add-capitulo-form">
+                            <div class="form-group">
+                                <label for="capitulo-titulo">Título do Capítulo</label>
+                                <input type="text" id="capitulo-titulo" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="capitulo-conteudo">Conteúdo</label>
+                                <textarea id="capitulo-conteudo" rows="10" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="capitulo-imagens">Adicionar Imagens</label>
+                                <input type="file" id="capitulo-imagens" multiple accept="image/*">
+                                <div class="image-preview" id="image-preview">
+                                    <!-- Pré-visualização das imagens será exibida aqui -->
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" id="cancel-capitulo-btn">Cancelar</button>
+                                <button type="submit" class="btn-primary">Publicar Capítulo</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Modal para adicionar usuário -->
+            <div class="modal" id="add-user-modal" style="display: none;">
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <h2>Adicionar Novo Usuário</h2>
+                    <div class="modal-body">
+                        <form id="add-user-form">
+                            <div class="form-group">
+                                <label for="new-user-username">Nome de Usuário</label>
+                                <input type="text" id="new-user-username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-user-password">Senha</label>
+                                <input type="password" id="new-user-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-user-role">Tipo de Usuário</label>
+                                <select id="new-user-role" required>
+                                    <option value="admin">Admin</option>
+                                    <option value="escritor">Escritor</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-user-displayname">Nome de Exibição</label>
+                                <input type="text" id="new-user-displayname" required>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" id="cancel-user-btn">Cancelar</button>
+                                <button type="submit" class="btn-primary">Criar Usuário</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

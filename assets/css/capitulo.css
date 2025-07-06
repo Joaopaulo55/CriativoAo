@@ -1,0 +1,151 @@
+/* ========== ESTILOS DA PÁGINA DE CAPÍTULO ========== */
+
+
+
+:root {
+    --primary-color: #6C5CE7;
+    --secondary-color: #00CEFF;
+    --dark-color: #2D3436;
+    --light-color: #F5F6FA;
+    --text-color: #E0E0E0;
+    --text-dark: #333333;
+    --bg-dark: #1A1A1A;
+    --bg-light: #FFFFFF;
+    --card-dark: #2D2D2D;
+    --card-light: #F8F9FA;
+    --border-dark: #444;
+    --border-light: #E0E0E0;
+    --success-color: #00B894;
+    --warning-color: #FDCB6E;
+    --danger-color: #D63031;
+    --font-serif: 'Merriweather', serif;
+    --font-sans: 'Open Sans', sans-serif;
+    --transition: all 0.3s ease;
+}
+
+
+
+
+.capitulo {
+    padding: 2rem 0;
+}
+
+.cabecalho-capitulo {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.voltar-obra {
+    display: inline-block;
+    margin-bottom: 1rem;
+    color: var(--secondary-color);
+}
+
+.cabecalho-capitulo h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--light-color);
+}
+
+.meta-capitulo {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    margin-bottom: 2rem;
+}
+
+/* Conteúdo do capítulo */
+.conteudo-capitulo {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    line-height: 1.8;
+    font-size: 1.1rem;
+    color: var(--text-color);
+    font-family: var(--font-serif);
+}
+
+.conteudo-capitulo p {
+    margin-bottom: 1.5rem;
+    text-align: justify;
+}
+
+.conteudo-capitulo h2 {
+    font-size: 1.8rem;
+    margin: 2rem 0 1rem;
+    color: var(--primary-color);
+    border-bottom: 1px solid var(--border-dark);
+    padding-bottom: 0.5rem;
+}
+
+/* Navegação entre capítulos */
+.navegacao-capitulos {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-dark);
+}
+
+.navegacao-capitulos a {
+    padding: 0.75rem 1.5rem;
+    background: var(--card-dark);
+    border-radius: 4px;
+    transition: var(--transition);
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.navegacao-capitulos a:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Modo claro */
+body.light-mode .cabecalho-capitulo h1 {
+    color: var(--dark-color);
+}
+
+body.light-mode .conteudo-capitulo {
+    color: var(--text-dark);
+}
+
+body.light-mode .conteudo-capitulo h2 {
+    border-bottom-color: var(--border-light);
+}
+
+body.light-mode .navegacao-capitulos {
+    border-top-color: var(--border-light);
+}
+
+body.light-mode .navegacao-capitulos a {
+    background: var(--card-light);
+    color: var(--text-dark);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .conteudo-capitulo {
+        font-size: 1rem;
+        padding: 1rem 0;
+    }
+    
+    .conteudo-capitulo h2 {
+        font-size: 1.5rem;
+    }
+    
+    .navegacao-capitulos {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .navegacao-capitulos a {
+        width: 100%;
+        text-align: center;
+    }
+}
+

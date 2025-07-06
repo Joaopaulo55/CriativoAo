@@ -1,0 +1,294 @@
+/* ========== ESTILOS DA PÁGINA PRINCIPAL DA OBRA ========== */
+
+
+
+:root {
+    --primary-color: #6C5CE7;
+    --secondary-color: #00CEFF;
+    --dark-color: #2D3436;
+    --light-color: #F5F6FA;
+    --text-color: #E0E0E0;
+    --text-dark: #333333;
+    --bg-dark: #1A1A1A;
+    --bg-light: #FFFFFF;
+    --card-dark: #2D2D2D;
+    --card-light: #F8F9FA;
+    --border-dark: #444;
+    --border-light: #E0E0E0;
+    --success-color: #00B894;
+    --warning-color: #FDCB6E;
+    --danger-color: #D63031;
+    --font-serif: 'Merriweather', serif;
+    --font-sans: 'Open Sans', sans-serif;
+    --transition: all 0.3s ease;
+}
+
+
+
+
+/* Estrutura principal */
+.pagina-obra {
+    padding: 2rem 0;
+}
+
+.obra-header {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.obra-capa {
+    flex: 0 0 300px;
+}
+
+.obra-capa img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.obra-info {
+    flex: 1;
+}
+
+/* Metadados da obra */
+.obra-meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.obra-meta span {
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+
+.obra-meta .status {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.obra-meta .status.em-andamento {
+    background: rgba(253, 203, 110, 0.2);
+    color: var(--warning-color);
+}
+
+.obra-meta .status.completo {
+    background: rgba(0, 184, 148, 0.2);
+    color: var(--success-color);
+}
+
+/* Gêneros */
+.obra-generos {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.obra-generos span {
+    background: rgba(108, 92, 231, 0.2);
+    color: var(--primary-color);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Sinopse */
+.obra-sinopse {
+    margin-bottom: 2rem;
+}
+
+.obra-sinopse h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--light-color);
+}
+
+.obra-sinopse p {
+    margin-bottom: 1rem;
+    line-height: 1.7;
+}
+
+/* Estatísticas */
+.obra-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat {
+    background: var(--card-dark);
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid var(--border-dark);
+}
+
+.numero {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    display: block;
+}
+
+.label {
+    font-size: 0.8rem;
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+/* Lista de capítulos */
+.capitulos-lista {
+    margin-top: 3rem;
+}
+
+.filtros-capitulos {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.filtro-btn {
+    padding: 0.5rem 1rem;
+    background: none;
+    border: 1px solid var(--primary-color);
+    color: var(--text-color);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.filtro-btn.active,
+.filtro-btn:hover {
+    background: var(--primary-color);
+    color: var(--light-color);
+}
+
+.lista-capitulos {
+    list-style: none;
+}
+
+.capitulo-item {
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-dark);
+}
+
+.capitulo-item a {
+    display: flex;
+    padding: 1rem;
+    align-items: center;
+    gap: 1rem;
+    transition: var(--transition);
+}
+
+.capitulo-item a:hover {
+    background: rgba(108, 92, 231, 0.1);
+}
+
+.capitulo-item .numero {
+    width: 30px;
+    height: 30px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.capitulo-item .titulo {
+    flex: 1;
+}
+
+.badge.novo {
+    background: var(--success-color);
+    color: var(--text-dark);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.check {
+    color: var(--success-color);
+    margin-left: 0.5rem;
+}
+
+/* Sidebar */
+.obra-sidebar {
+    margin-top: 3rem;
+}
+
+.sidebar-box {
+    background: var(--card-dark);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-dark);
+}
+
+.sidebar-box h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--light-color);
+    border-bottom: 1px solid var(--border-dark);
+    padding-bottom: 0.5rem;
+}
+
+/* Modo claro */
+body.light-mode .obra-sinopse h2,
+body.light-mode .sidebar-box h3 {
+    color: var(--dark-color);
+}
+
+body.light-mode .stat,
+body.light-mode .sidebar-box {
+    background: var(--card-light);
+    border-color: var(--border-light);
+}
+
+body.light-mode .capitulo-item {
+    border-bottom-color: var(--border-light);
+}
+
+body.light-mode .capitulo-item a:hover {
+    background: rgba(108, 92, 231, 0.05);
+}
+
+/* Responsivo */
+@media (max-width: 992px) {
+    .obra-header {
+        flex-direction: column;
+    }
+    
+    .obra-capa {
+        margin: 0 auto 2rem;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .obra-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .obra-generos span {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.4rem;
+    }
+    
+    .obra-stats {
+        grid-template-columns: 1fr;
+    }
+}
+

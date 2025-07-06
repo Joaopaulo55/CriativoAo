@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - CriativoAo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Adicione o SDK do EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        // Inicialize o EmailJS com seu User ID
+        emailjs.init('Wdg2W2DkMiAvfqrIN'); 
+    </script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Criativo<span>Ao</span></h1>
+                <p>Leitura Criativa Angolana</p>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="index.html#obras">Obras</a></li>
+                    <li><a href="about.html">Sobre</a></li>
+                    <li><a href="contato.html" class="active">Contato</a></li>
+                    <li><a href="autor.html">Autores</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" aria-label="Alternar tema">
+                <span>🌓</span> Tema
+            </button>
+            <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="pagina-contato">
+            <div class="container">
+                <h1 class="titulo-pagina">Entre em Contato</h1>
+                
+                <div class="contato-conteudo">
+                    <div class="contato-form">
+                        <form id="form-contato">
+                            <div class="form-group">
+                                <label for="nome">Seu Nome</label>
+                                <input type="text" id="nome" name="nome" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Seu Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="assunto">Assunto</label>
+                                <select id="assunto" name="assunto" required>
+                                    <option value="Dúvida">Dúvida</option>
+                                    <option value="Sugestão">Sugestão</option>
+                                    <option value="Quero Publicar">Quero Publicar</option>
+                                    <option value="Outro">Outro</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="mensagem">Sua Mensagem</label>
+                                <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn-enviar">Enviar Mensagem</button>
+                        </form>
+                    </div>
+                    
+                    <div class="contato-info">
+                        <h2>Outras Formas de Contato</h2>
+                        
+                        <div class="info-item">
+                            <h3>Email</h3>
+                            <p>joaofranciscovicapaulo55@gmail.com</p>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h3>Redes Sociais</h3>
+                            <div class="social-links">
+                                <a href="https://www.facebook.com/Jaofvicapaulo" aria-label="Facebook">Facebook</a>
+                                <a href="https://www.instagram.com/Joaof_vicapaulo/#" aria-label="Instagram">Instagram</a>
+                                <a href="https://x.com/Joaof_vicapaulo" aria-label="Twitter">Twitter</a>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h3>Para Autores</h3>
+                            <p>Se você é autor e deseja publicar sua obra no CriativoAo, envie um email com:</p>
+                            <ul>
+                                <li>Seu nome ou pseudônimo</li>
+                                <li>Sinopse da obra</li>
+                                <li>1-2 capítulos de exemplo</li>
+                                <li>Capa (se tiver)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CriativoAo</h3>
+                    <p>Plataforma dedicada a promover autores angolanos e africanos de light novels, mangás e comics.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="index.html#obras">Obras</a></li>
+                        <li><a href="about.html">Sobre</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Redes Sociais</h3>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/Jaofvicapaulo" aria-label="Facebook">FB</a>
+                        <a href="https://www.instagram.com/Joaof_vicapaulo/#" aria-label="Instagram">IG</a>
+                        <a href="https://x.com/Joaof_vicapaulo" aria-label="Twitter">X</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 CriativoAo. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

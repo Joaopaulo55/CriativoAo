@@ -1,0 +1,243 @@
+
+//Cr@u by João Francisco Vica Paulo in 06/07/2025 kkkk esperado o Rec
+
+const GITHUB_USER = 'Joaopaulo55';
+const REPO = 'CriativoAo';
+const BASE_URL = `https://api.github.com/repos/${GITHUB_USER}/${REPO}/contents`;
+
+
+import { saveFile, uploadImage } from './github-api.js';
+
+/**
+ * Gera HTML da página principal da obra
+ */
+export const generateObraHTML = (obra) => {
+    // Caminho absoluto para a capa
+    const capaPath = obra.capa.startsWith('http') ? obra.capa : 
+                     obra.capa.startsWith('/') ? obra.capa : 
+                     `/assets/novels/${obra.id}/${obra.capa}`;
+    
+    return `<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${obra.titulo} | CriativoAo</title>
+    <link rel="stylesheet" href="/assets/css/obra.css">
+    <meta name="description" content="${obra.descricao.substring(0, 150)}...">
+</head>
+<body>
+    <header class="obra-header">
+        <a href="/" class="voltar">← Voltar ao site</a>
+        <h1>${obra.titulo}</h1>
+        <div class="obra-meta">
+            <span>Autor: ${obra.autor}</span>
+            <span>${obra.status === 'completo' ? 'Completo' : 'Em andamento'}</span>
+        </div>
+    </header>
+
+    <main class="obra-container">
+        <section class="obra-capa">
+            <img src="${capaPath}" alt="Capa de ${obra.titulo}" loading="lazy">
+        </section>
+
+        <section class="obra-info">
+            <div class="sinopse">
+                <h2>Sinopse</h2>
+                <p>${obra.descricao}</p>
+            </div>
+
+            <div class="tags">
+                ${obra.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+            </div>
+        </section>
+
+        <section class="capitulos-list">
+            <h2>Capítulos</h2>
+            <ol>
+                ${obra.capitulos.map(cap => `
+                <li>
+                    <a href="capitulo-${cap.id}.html" class="capitulo-link">
+                        ${cap.titulo}
+                        ${cap.isNew ? '<span class="badge-novo">NOVO</span>' : ''}
+                    </a>
+                </li>
+                `).join('')}
+            </ol>
+        </section>
+    </main>
+
+    <footer class="obra-footer">
+        <p>&copy; ${new Date().getFullYear()} CriativoAo - Todos os direitos reservados</p>
+    </footer>
+</body>
+</html>`;
+};
+
+/**
+ * Gera HTML de um capítulo individual
+ */
+export const generateCapituloHTML = (obra, capitulo) => {
+    return `<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${capitulo.titulo} | ${obra.titulo}</title>
+    <link rel="stylesheet" href="/assets/css/capitulo.css">
+</head>
+<body>
+    <header class="capitulo-header">
+        <a href="index.html" class="voltar">← Voltar à obra</a>
+        <h1>${obra.titulo}</h1>
+        <h2>${capitulo.titulo}</h2>
+    </header>
+
+    <main class="capitulo-container">
+        <article class="conteudo-capitulo">
+            ${capitulo.conteudo}
+            
+            ${capitulo.imagens.map(img => `
+            <figure class="imagem-capitulo">
+                <img src="${img.url}" alt="${img.alt || img.name}" loading="lazy">
+                ${img.legenda ? `<figcaption>${img.legenda}</figcaption>` : ''}
+            </figure>
+            `).join('')}
+        </article>
+
+        <nav class="capitulo-navegacao">
+            ${capitulo.anterior ? 
+                `<a href="capitulo-${capitulo.anterior}.html" class="anterior">← Capítulo Anterior</a>` : ''}
+            ${capitulo.proximo ? 
+                `<a href="capitulo-${capitulo.proximo}.html" class="proximo">Próximo Capítulo →</a>` : ''}
+        </nav>
+    </main>
+</body>
+</html>`;
+};
+
+/**
+ * Função principal para salvar todos os arquivos de uma obra
+ */
+export const saveObraFiles = async (obra) => {
+    try {
+        // 1. Processa imagens dos capítulos
+        for (const capitulo of obra.capitulos) {
+            const newImages = [];
+            for (const img of capitulo.imagens) {
+                if (img.file) { // Se for um novo arquivo File
+                    const imageUrl = await uploadImage(img.file, obra.id);
+                    newImages.push({
+                        url: imageUrl,
+                        name: img.file.name,
+                        alt: img.alt || `Ilustração do capítulo ${capitulo.titulo}`
+                    });
+                } else { // Se já for uma URL
+                    newImages.push(img);
+                }
+            }
+            capitulo.imagens = newImages;
+        }
+
+        // 2. Processa a capa se for um novo arquivo
+        if (obra.capaFile) {
+            const imageUrl = await uploadImage(obra.capaFile, obra.id);
+            obra.capa = imageUrl;
+        }
+
+        // 3. Gera links entre capítulos
+        linkCapitulos(obra);
+
+        // 4. Salva HTML principal
+        await saveFile(
+            `/assets/novels/${obra.id}/index.html`, 
+            generateObraHTML(obra),
+            `Atualização da obra ${obra.titulo}`
+        );
+
+        // 5. Salva capítulos individuais
+        for (const capitulo of obra.capitulos) {
+            await saveFile(
+                `/assets/novels/${obra.id}/capitulo-${capitulo.id}.html`,
+                generateCapituloHTML(obra, capitulo),
+                `Atualização do capítulo ${capitulo.titulo} da obra ${obra.titulo}`
+            );
+        }
+
+        // 6. Atualiza o arquivo global de obras
+        await updateObrasIndex(obra);
+
+        return true;
+    } catch (error) {
+        console.error('Erro ao salvar obra:', error);
+        return false;
+    }
+};
+
+// ===== FUNÇÕES AUXILIARES =====
+
+// Cria links entre capítulos
+function linkCapitulos(obra) {
+    obra.capitulos.forEach((cap, index) => {
+        cap.anterior = index > 0 ? obra.capitulos[index-1].id : null;
+        cap.proximo = index < obra.capitulos.length-1 ? obra.capitulos[index+1].id : null;
+    });
+}
+
+// Atualiza o índice global de obras
+async function updateObrasIndex(obra) {
+    const path = '/assets/data/obras.json';
+    let obras = [];
+    
+    try {
+        // Tenta carregar obras existentes
+        const response = await fetch(`${BASE_URL}${path}`);
+        if (response.ok) {
+            const data = await response.json();
+            // O conteúdo do arquivo está em data.content (codificado em base64)
+            obras = JSON.parse(atob(data.content));
+        }
+    } catch (e) {
+        console.log('Criando novo arquivo obras.json');
+    }
+    
+    // Remove obra existente (se houver)
+    obras = obras.filter(o => o.id !== obra.id);
+    
+    // Cria objeto com estrutura compatível
+    const obraIndex = {
+        id: obra.id,
+        titulo: obra.titulo,
+        capa: obra.capa.startsWith('http') ? obra.capa : 
+              obra.capa.startsWith('/') ? obra.capa : 
+              `/assets/novels/${obra.id}/${obra.capa}`,
+        descricao: obra.descricao.substring(0, 200) + '...',
+        tags: obra.tags,
+        status: obra.status,
+        autor: obra.autor || "Autor Desconhecido",
+        isNew: true,
+        rating: 0,
+        data_publicacao: new Date().toISOString().split('T')[0],
+        ultimo_capitulo: obra.capitulos.length
+    };
+    
+    obras.push(obraIndex);
+    await saveFile(path, JSON.stringify(obras, null, 2), 'Atualização do índice de obras');
+}
+
+// ===== FUNÇÕES AUXILIARES MANTIDAS =====
+
+// Cria estrutura de pastas
+async function createFolderStructure(basePath) {
+    const paths = [
+        basePath,
+        `${basePath}/images`,
+        `${basePath}/css`
+    ];
+    
+    for (const path of paths) {
+        await saveFile(`${path}/.keep`, ''); // Cria pasta indiretamente
+    }
+}
+
+// @uthor João Francisco Vica Paulo
