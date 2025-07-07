@@ -6,17 +6,16 @@ let users = [];
 
 export const initAuthModule = (usersData) => {
     users = usersData;
-    console.log('Auth module initialized with users:', users); // Debug
+    console.log('Auth module initialized with users:', users);
 };
 
 export const authenticate = (username, password) => {
-    console.log('Trying to authenticate:', username); // Debug
-    console.log('Available users:', users); // Debug
+    console.log('Trying to authenticate:', username);
     
     const user = users.find(u => u.username === username && u.password === password);
     
     if (user) {
-        console.log('Authentication successful for user:', user.username); // Debug
+        console.log('Authentication successful for user:', user.username);
         localStorage.setItem(AUTH_KEY, JSON.stringify({
             id: user.id,
             token: btoa(`${username}:${password}`),
@@ -25,7 +24,7 @@ export const authenticate = (username, password) => {
         return true;
     }
     
-    console.log('Authentication failed for user:', username); // Debug
+    console.log('Authentication failed for user:', username);
     return false;
 };
 
@@ -53,7 +52,17 @@ export const logout = () => {
     localStorage.removeItem(AUTH_KEY);
 };
 
-// Função para atualizar a lista de usuários
+export const updateUserPassword = (userId, newPassword) => {
+    const userIndex = users.findIndex(u => u.id === userId);
+    if (userIndex !== -1) {
+        users[userIndex].password = newPassword;
+        return true;
+    }
+    return false;
+};
+
+export const getUsers = () => users;
+
 export const updateUsers = (newUsers) => {
     users = newUsers;
 };

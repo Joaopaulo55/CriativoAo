@@ -1,37 +1,28 @@
-// Adicione isto no início do arquivo, antes de qualquer outro código
-console.log('Script main.js carregado!'); // Debug de carregamento
+// crao/js/main.js
+console.log('Script main.js carregado!');
 
-// Verifique se os usuários estão sendo carregados
-console.log('Usuários disponíveis:', users);
-
-
-
-// No início do arquivo, substitua as importações por:
 import { 
     initAuthModule, 
     authenticate, 
     isAuthenticated, 
     getCurrentUser, 
     logout,
+    updateUserPassword,
+    getUsers,
     updateUsers
 } from './auth.js';
 
 // Dados iniciais (simulando um banco de dados)
-let users = [
+const initialUsers = [
     { id: 1, username: 'admin', password: '123', role: 'admin', displayName: 'Administrador', avatar: '', bio: '' },
     { id: 2, username: 'escritor1', password: '123', role: 'escritor', displayName: 'Escritor 1', avatar: '', bio: '' }
 ];
 
 // Inicializa o módulo de autenticação com os dados de usuários
-initAuthModule(users);
+initAuthModule(initialUsers);
 
-// Atualiza sempre que a lista de usuários mudar
-function syncUsers() {
-    updateUsers(users);
-}
-
-// Restante do código permanece o mesmo...
-
+// Mantém uma cópia local dos usuários para outras partes do sistema
+let users = [...initialUsers];
 let obras = [
     { 
         id: 1, 
@@ -55,7 +46,10 @@ let activityLog = [
     { id: 3, type: 'capitulo', userId: 2, timestamp: new Date(), message: 'Escritor 1 adicionou um novo capítulo à obra Minha Primeira LN' }
 ];
 
-
+// Função para sincronizar usuários entre módulos
+function syncUsers() {
+    updateUsers(users);
+}
 
 
 // Adicione após as outras importações
@@ -967,6 +961,7 @@ profileForm.addEventListener('submit', function(e) {
     alert('Perfil atualizado com sucesso!');
 });
 
+// No formulário de alteração de senha (substitua o existente)
 passwordForm.addEventListener('submit', function(e) {
     e.preventDefault();
     
@@ -984,7 +979,16 @@ passwordForm.addEventListener('submit', function(e) {
         return;
     }
     
-    // Atualiza a senha
+    // Atualiza a senha localmente
+    const userIndex = users.findIndex(u => u.id === currentUser.id);
+    if (userIndex !== -1) {
+        users[userIndex].password = newPassword;
+    }
+    
+    // Atualiza no módulo de autenticação
+    updateUserPassword(currentUser.id, newPassword);
+    
+    // Atualiza o usuário atual
     currentUser.password = newPassword;
     
     // Registra a atividade
@@ -1023,18 +1027,30 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     });
 });
 
-// Inicialização
+// Inicialização corrigida
 if (loginContainer && dashboardContainer) {
     // Verifica se o usuário já está autenticado
     if (isAuthenticated()) {
         currentUser = getCurrentUser();
-        updateUserDisplay();
-        loginContainer.style.display = 'none';
-        dashboardContainer.style.display = 'flex';
-        showSection('dashboard');
+        if (currentUser) {
+            // Atualiza a cópia local do usuário
+            const authUser = getUsers().find(u => u.id === currentUser.id);
+            if (authUser) {
+                currentUser = {...authUser};
+            }
+            
+            updateUserDisplay();
+            loginContainer.style.display = 'none';
+            dashboardContainer.style.display = 'flex';
+            showSection('dashboard');
+        } else {
+            // Dados inválidos, faz logout
+            logout();
+            loginContainer.style.display = 'flex';
+            dashboardContainer.style.display = 'none';
+        }
     } else {
         loginContainer.style.display = 'flex';
         dashboardContainer.style.display = 'none';
     }
 }
-
