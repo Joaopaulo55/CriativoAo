@@ -12,15 +12,7 @@ import {
     updateUsers
 } from './auth.js';
 
-// Dados iniciais (simulando um banco de dados)
-const initialUsers = [
-    { id: 1, username: 'admin', password: '123', role: 'admin', displayName: 'Administrador', avatar: '', bio: '' },
-    { id: 2, username: 'escritor1', password: '123', role: 'escritor', displayName: 'Escritor 1', avatar: '', bio: '' }
-];
 
-
-// Mantém uma cópia local dos usuários para outras partes do sistema
-let users = [...initialUsers];
 let obras = [
     { 
         id: 1, 
@@ -44,10 +36,7 @@ let activityLog = [
     { id: 3, type: 'capitulo', userId: 2, timestamp: new Date(), message: 'Escritor 1 adicionou um novo capítulo à obra Minha Primeira LN' }
 ];
 
-// Função para sincronizar usuários entre módulos
-function syncUsers() {
-    updateUsers(users);
-}
+
 
 
 // Adicione após as outras importações
@@ -586,14 +575,16 @@ function updateUserDisplay() {
 // Event Listeners
 loginForm.addEventListener('submit', async function(e) {
     e.preventDefault();
-
     const username = usernameInput.value.trim();
     const password = passwordInput.value;
 
     const success = await authenticate(username, password);
-
     if (success) {
-        currentUser = getCurrentUser();
+        currentUser = getCurrentUser(); // Agora vem do localStorage
+        if (!currentUser) {
+            alert('Erro ao carregar dados do usuário');
+            return;
+        }
 
         activityLog.push({
             id: generateId(),
