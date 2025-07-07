@@ -18,8 +18,6 @@ const initialUsers = [
     { id: 2, username: 'escritor1', password: '123', role: 'escritor', displayName: 'Escritor 1', avatar: '', bio: '' }
 ];
 
-// Inicializa o módulo de autenticação com os dados de usuários
-initAuthModule(initialUsers);
 
 // Mantém uma cópia local dos usuários para outras partes do sistema
 let users = [...initialUsers];
