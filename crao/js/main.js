@@ -584,16 +584,17 @@ function updateUserDisplay() {
 }
 
 // Event Listeners
-loginForm.addEventListener('submit', function(e) {
+loginForm.addEventListener('submit', async function(e) {
     e.preventDefault();
-    
+
     const username = usernameInput.value.trim();
     const password = passwordInput.value;
-    
-    if (authenticate(username, password)) {
+
+    const success = await authenticate(username, password);
+
+    if (success) {
         currentUser = getCurrentUser();
-        
-        // Registra a atividade
+
         activityLog.push({
             id: generateId(),
             type: 'login',
@@ -601,20 +602,16 @@ loginForm.addEventListener('submit', function(e) {
             timestamp: new Date(),
             message: `${currentUser.displayName} fez login no sistema`
         });
-        
-        // Atualiza a exibição do usuário
+
         updateUserDisplay();
-        
-        // Mostra o dashboard
         loginContainer.style.display = 'none';
         dashboardContainer.style.display = 'flex';
-        
-        // Mostra a seção inicial
         showSection('dashboard');
     } else {
         alert('Credenciais inválidas!');
     }
 });
+
 
 logoutBtn.addEventListener('click', function() {
     // Registra a atividade
@@ -1031,12 +1028,6 @@ if (loginContainer && dashboardContainer) {
     if (isAuthenticated()) {
         currentUser = getCurrentUser();
         if (currentUser) {
-            // Atualiza a cópia local do usuário
-            const authUser = getUsers().find(u => u.id === currentUser.id);
-            if (authUser) {
-                currentUser = {...authUser};
-            }
-            
             updateUserDisplay();
             loginContainer.style.display = 'none';
             dashboardContainer.style.display = 'flex';
