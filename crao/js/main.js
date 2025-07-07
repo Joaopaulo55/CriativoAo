@@ -34,8 +34,11 @@ import {
     authenticate, 
     isAuthenticated, 
     getCurrentUser, 
-    logout 
+    logout,
+    syncUsers
 } from './auth.js';
+
+syncUsers(users);
 
 // Inicializa o módulo de autenticação com os dados de usuários
 initAuthModule(users);
@@ -89,16 +92,6 @@ const profileBioInput = document.getElementById('profile-bio');
 // Funções auxiliares
 
 // crao/js/main.js
-import { isAuthenticated, getCurrentUser } from './auth.js';
-
-document.addEventListener('DOMContentLoaded', () => {
-    if (!isAuthenticated() && !window.location.pathname.includes('/login.html')) {
-        window.location.href = '/crao/login.html';
-    }
-    
-    currentUser = getCurrentUser();
-    updateUserDisplay();
-});
 
 function generateId() {
     return Math.floor(Math.random() * 1000000);
@@ -1017,7 +1010,16 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 
 // Inicialização
 if (loginContainer && dashboardContainer) {
-    loginContainer.style.display = 'flex';
-    dashboardContainer.style.display = 'none';
+    // Verifica se o usuário já está autenticado
+    if (isAuthenticated()) {
+        currentUser = getCurrentUser();
+        updateUserDisplay();
+        loginContainer.style.display = 'none';
+        dashboardContainer.style.display = 'flex';
+        showSection('dashboard');
+    } else {
+        loginContainer.style.display = 'flex';
+        dashboardContainer.style.display = 'none';
+    }
 }
 

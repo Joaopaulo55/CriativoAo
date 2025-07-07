@@ -1,15 +1,22 @@
 // crao/js/auth.js
 const AUTH_KEY = 'crao_auth';
 
-// Função para inicializar o módulo com os dados de usuários
+// Mantenha uma referência aos usuários
 let users = [];
 
 export const initAuthModule = (usersData) => {
     users = usersData;
 };
 
+// Adicione esta função para sincronizar usuários
+export const syncUsers = (newUsers) => {
+    users = newUsers;
+};
+
 export const authenticate = (username, password) => {
+    console.log('Usuários disponíveis para autenticação:', users); // Debug
     const user = users.find(u => u.username === username && u.password === password);
+    
     if (user) {
         localStorage.setItem(AUTH_KEY, JSON.stringify({
             id: user.id,
@@ -20,6 +27,7 @@ export const authenticate = (username, password) => {
     }
     return false;
 };
+
 
 export const isAuthenticated = () => {
     const authData = localStorage.getItem(AUTH_KEY);
