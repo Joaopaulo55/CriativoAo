@@ -1,8 +1,36 @@
+// Adicione isto no início do arquivo, antes de qualquer outro código
+console.log('Script main.js carregado!'); // Debug de carregamento
+
+// Verifique se os usuários estão sendo carregados
+console.log('Usuários disponíveis:', users);
+
+
+
+// No início do arquivo, substitua as importações por:
+import { 
+    initAuthModule, 
+    authenticate, 
+    isAuthenticated, 
+    getCurrentUser, 
+    logout,
+    updateUsers
+} from './auth.js';
+
 // Dados iniciais (simulando um banco de dados)
 let users = [
     { id: 1, username: 'admin', password: '123', role: 'admin', displayName: 'Administrador', avatar: '', bio: '' },
     { id: 2, username: 'escritor1', password: '123', role: 'escritor', displayName: 'Escritor 1', avatar: '', bio: '' }
 ];
+
+// Inicializa o módulo de autenticação com os dados de usuários
+initAuthModule(users);
+
+// Atualiza sempre que a lista de usuários mudar
+function syncUsers() {
+    updateUsers(users);
+}
+
+// Restante do código permanece o mesmo...
 
 let obras = [
     { 
@@ -28,20 +56,7 @@ let activityLog = [
 ];
 
 
-// Importações
-import { 
-    initAuthModule, 
-    authenticate, 
-    isAuthenticated, 
-    getCurrentUser, 
-    logout,
-    syncUsers
-} from './auth.js';
 
-syncUsers(users);
-
-// Inicializa o módulo de autenticação com os dados de usuários
-initAuthModule(users);
 
 // Adicione após as outras importações
 import { saveObraFiles } from './generator.js';
