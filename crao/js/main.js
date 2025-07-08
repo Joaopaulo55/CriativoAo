@@ -573,34 +573,27 @@ function updateUserDisplay() {
 }
 
 // Event Listeners
-loginForm.addEventListener('submit', async function(e) {
-    e.preventDefault();
-    const username = usernameInput.value.trim();
-    const password = passwordInput.value;
+// Comente todo o bloco do event listener de login:
+// loginForm.addEventListener('submit', async function(e) {
+//     e.preventDefault();
+//     const username = usernameInput.value.trim();
+//     const password = passwordInput.value;
+//     // ... resto do código de login
+// });
 
-    const success = await authenticate(username, password);
-    if (success) {
-        currentUser = getCurrentUser(); // Agora vem do localStorage
-        if (!currentUser) {
-            alert('Erro ao carregar dados do usuário');
-            return;
-        }
-
-        activityLog.push({
-            id: generateId(),
-            type: 'login',
-            userId: currentUser.id,
-            timestamp: new Date(),
-            message: `${currentUser.displayName} fez login no sistema`
-        });
-
-        updateUserDisplay();
-        loginContainer.style.display = 'none';
-        dashboardContainer.style.display = 'flex';
-        showSection('dashboard');
-    } else {
-        alert('Credenciais inválidas!');
-    }
+// E force o login automático (adicione isto):
+document.addEventListener('DOMContentLoaded', () => {
+    currentUser = {
+        id: 1,
+        username: 'admin',
+        role: 'admin',
+        displayName: 'Administrador'
+    };
+    
+    loginContainer.style.display = 'none';
+    dashboardContainer.style.display = 'flex';
+    showSection('dashboard');
+    updateUserDisplay();
 });
 
 
