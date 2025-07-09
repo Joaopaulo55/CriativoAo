@@ -1,12 +1,7 @@
+// generator.js - Atualizado para usar o backend em vez de chamadas diretas ao GitHub
+// @author João Francisco Vica Paulo
 
-//Cr@u by João Francisco Vica Paulo in 06/07/2025 kkkk esperado o Rec
-
-const GITHUB_USER = 'Joaopaulo55';
-const REPO = 'CriativoAo';
-const BASE_URL = `https://api.github.com/repos/${GITHUB_USER}/${REPO}/contents`;
-
-
-import { saveFile, uploadImage } from './github-api.js';
+const API_BASE_URL = 'https://craob.onrender.com/api'; 
 
 /**
  * Gera HTML da página principal da obra
@@ -117,6 +112,64 @@ export const generateCapituloHTML = (obra, capitulo) => {
 };
 
 /**
+ * Salva um arquivo via API do backend
+ */
+const saveFile = async (path, content, message) => {
+    try {
+        const response = await fetch(`${API_BASE_URL}/github/save-file`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem('token')}`
+            },
+            body: JSON.stringify({
+                path,
+                content,
+                message
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error('Erro ao salvar arquivo');
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error('Erro ao salvar arquivo:', error);
+        throw error;
+    }
+};
+
+/**
+ * Faz upload de uma imagem via API do backend
+ */
+const uploadImage = async (file, obraId) => {
+    try {
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('obraId', obraId);
+
+        const response = await fetch(`${API_BASE_URL}/github/upload-image`, {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${localStorage.getItem('token')}`
+            },
+            body: formData
+        });
+
+        if (!response.ok) {
+            throw new Error('Erro ao enviar imagem');
+        }
+
+        const data = await response.json();
+        return data.url;
+    } catch (error) {
+        console.error('Erro ao enviar imagem:', error);
+        throw error;
+    }
+};
+
+/**
  * Função principal para salvar todos os arquivos de uma obra
  */
 export const saveObraFiles = async (obra) => {
@@ -191,11 +244,24 @@ async function updateObrasIndex(obra) {
     
     try {
         // Tenta carregar obras existentes
-        const response = await fetch(`${BASE_URL}${path}`);
+        const response = await fetch(`${API_BASE_URL}/github/save-file`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem('token')}`
+            },
+            body: JSON.stringify({
+                path,
+                content: '',
+                message: 'Carregando obras existentes'
+            })
+        });
+
         if (response.ok) {
             const data = await response.json();
-            // O conteúdo do arquivo está em data.content (codificado em base64)
-            obras = JSON.parse(atob(data.content));
+            if (data.content) {
+                obras = JSON.parse(data.content);
+            }
         }
     } catch (e) {
         console.log('Criando novo arquivo obras.json');
@@ -223,21 +289,6 @@ async function updateObrasIndex(obra) {
     
     obras.push(obraIndex);
     await saveFile(path, JSON.stringify(obras, null, 2), 'Atualização do índice de obras');
-}
-
-// ===== FUNÇÕES AUXILIARES MANTIDAS =====
-
-// Cria estrutura de pastas
-async function createFolderStructure(basePath) {
-    const paths = [
-        basePath,
-        `${basePath}/images`,
-        `${basePath}/css`
-    ];
-    
-    for (const path of paths) {
-        await saveFile(`${path}/.keep`, ''); // Cria pasta indiretamente
-    }
 }
 
 // @uthor João Francisco Vica Paulo
