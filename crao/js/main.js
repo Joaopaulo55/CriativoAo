@@ -1,5 +1,6 @@
 // crao/js/main.js
 console.log('Script main.js carregado!');
+import { saveObraFiles } from './generator.js';
 
 // Configurações da API
 const API_BASE_URL = 'https://craob.onrender.com/api';
@@ -888,11 +889,15 @@ async function createNewObra() {
         const novaObra = await createObra(obraData);
         
         if (!novaObra) {
-            throw new Error('Erro ao criar obra');
+            throw new Error('Erro ao criar obra - resposta vazia da API');
         }
+        
+        console.log('Obra criada na API, salvando arquivos...', novaObra);
         
         // Chama o generator para salvar os arquivos
         const success = await saveObraFiles(novaObra);
+        console.log('Resultado do saveObraFiles:', success);
+        
         if (success) {
             alert('Obra criada com sucesso!');
             loadObras();
@@ -903,7 +908,7 @@ async function createNewObra() {
         }
     } catch (error) {
         console.error('Create new obra error:', error);
-        alert('Erro ao criar nova obra');
+        alert(`Erro ao criar nova obra: ${error.message}`);
     }
 }
 

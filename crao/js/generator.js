@@ -152,7 +152,7 @@ const uploadImage = async (file, obraId) => {
         const response = await fetch(`${API_BASE_URL}/github/upload-image`, {
             method: 'POST',
             headers: {
-                'Authorization': `Bearer ${localStorage.getItem('token')}`
+                'Authorization': `Bearer ${localStorage.getItem('authToken')}`
             },
             body: formData
         });
@@ -248,7 +248,7 @@ async function updateObrasIndex(obra) {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${localStorage.getItem('token')}`
+                'Authorization': `Bearer ${localStorage.getItem('authToken')}`
             },
             body: JSON.stringify({
                 path,
