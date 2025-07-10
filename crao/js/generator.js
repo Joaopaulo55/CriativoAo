@@ -174,51 +174,49 @@ const uploadImage = async (file, obraId) => {
  */
 export const saveObraFiles = async (obra) => {
     try {
-        // 1. Processa imagens dos capítulos
-        for (const capitulo of obra.capitulos) {
-            const newImages = [];
-            for (const img of capitulo.imagens) {
-                if (img.file) { // Se for um novo arquivo File
-                    const imageUrl = await uploadImage(img.file, obra.id);
-                    newImages.push({
-                        url: imageUrl,
-                        name: img.file.name,
-                        alt: img.alt || `Ilustração do capítulo ${capitulo.titulo}`
-                    });
-                } else { // Se já for uma URL
-                    newImages.push(img);
-                }
-            }
-            capitulo.imagens = newImages;
+        // 1. Processa a capa se for um arquivo novo
+        if (obra.capaFile) {
+            const capaUrl = await uploadImage(obra.capaFile, obra.id);
+            obra.capa = capaUrl;
         }
 
-        // 2. Processa a capa se for um novo arquivo
-        if (obra.capaFile) {
-            const imageUrl = await uploadImage(obra.capaFile, obra.id);
-            obra.capa = imageUrl;
+        // 2. Processa imagens dos capítulos
+        for (const capitulo of obra.capitulos) {
+            const imagensProcessadas = [];
+            for (const img of capitulo.imagens) {
+                if (img.file) {
+                    const imgUrl = await uploadImage(img.file, obra.id);
+                    imagensProcessadas.push({
+                        url: imgUrl,
+                        alt: img.alt || `Imagem do capítulo ${capitulo.titulo}`
+                    });
+                } else {
+                    imagensProcessadas.push(img);
+                }
+            }
+            capitulo.imagens = imagensProcessadas;
         }
 
         // 3. Gera links entre capítulos
         linkCapitulos(obra);
 
-        // 4. Salva HTML principal
+        // 4. Salva os arquivos HTML
         await saveFile(
-            `/assets/novels/${obra.id}/index.html`, 
+            `/assets/novels/${obra.id}/index.html`,
             generateObraHTML(obra),
-            `Atualização da obra ${obra.titulo}`
+            `Publicação da obra "${obra.titulo}"`
         );
 
-        // 5. Salva capítulos individuais
         for (const capitulo of obra.capitulos) {
             await saveFile(
                 `/assets/novels/${obra.id}/capitulo-${capitulo.id}.html`,
                 generateCapituloHTML(obra, capitulo),
-                `Atualização do capítulo ${capitulo.titulo} da obra ${obra.titulo}`
+                `Capítulo "${capitulo.titulo}" da obra "${obra.titulo}"`
             );
         }
 
-        // 6. Atualiza o arquivo global de obras
-        await updateObrasIndex(obra);
+        // 5. Atualiza o índice público
+        await updateObrasIndex();
 
         return true;
     } catch (error) {
@@ -226,6 +224,27 @@ export const saveObraFiles = async (obra) => {
         return false;
     }
 };
+
+// Função auxiliar atualizada
+async function updateObrasIndex() {
+    try {
+        // Busca dados atualizados do backend
+        const response = await fetch(`${API_BASE_URL}/obras/public`);
+        if (!response.ok) throw new Error('Erro ao buscar obras públicas');
+        
+        const obrasPublicas = await response.json();
+        
+        // Salva no repositório do GitHub Pages
+        await saveFile(
+            '/assets/data/obras.json',
+            JSON.stringify(obrasPublicas, null, 2),
+            'Atualização do índice de obras'
+        );
+    } catch (error) {
+        console.error('Erro ao atualizar índice:', error);
+        throw error;
+    }
+}
 
 // ===== FUNÇÕES AUXILIARES =====
 
