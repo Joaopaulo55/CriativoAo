@@ -15,11 +15,13 @@ async function login(username, password) {
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ username, password })
+            body: JSON.stringify({ username, password }),
+            credentials: 'include' // Importante para cookies
         });
 
         if (!response.ok) {
-            throw new Error('Credenciais inválidas');
+            const errorData = await response.json();
+            throw new Error(errorData.error || 'Credenciais inválidas');
         }
 
         const data = await response.json();
@@ -33,6 +35,7 @@ async function login(username, password) {
         return true;
     } catch (error) {
         console.error('Login error:', error);
+        alert(error.message || 'Erro ao fazer login');
         return false;
     }
 }
