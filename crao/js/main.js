@@ -1,4 +1,6 @@
 // crao/js/main.js - Versão Completa Integrada
+// Adicione esta linha no TOPO do main.js
+import { saveObraFiles } from './generator.js';
 class CRAApiClient {
     constructor(baseUrl) {
         this.API_BASE_URL = baseUrl || 'https://craob.onrender.com/api';
