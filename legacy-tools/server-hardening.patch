@@ -1,0 +1,149 @@
+--- a/server.js
++++ b/server.js
+@@ -9,11 +9,52 @@
+ const jwt = require('jsonwebtoken');
+ const fetch = require('node-fetch');
+ const app = express();
++// [HARDENING] Atrás do proxy do Render: sem isto req.ip seria o IP do proxy e o limite de login
++// ficaria global (um atacante bloquearia todos os utilizadores). Confirmar nº de proxies no Render.
++app.set('trust proxy', 1);
+ const PORT = process.env.PORT || 3001;
+ 
+ // Configurações
+ const saltRounds = 10;
+-const JWT_SECRET = process.env.JWT_SECRET || 'secreto_do_criativoao';
++// [HARDENING] JWT_SECRET obrigatório: sem valor por defeito, mínimo 32 caracteres.
++const JWT_SECRET = process.env.JWT_SECRET;
++if (!JWT_SECRET || JWT_SECRET === 'secreto_do_criativoao' || JWT_SECRET.length < 32) {
++  console.error('FATAL: JWT_SECRET ausente, igual ao valor antigo por defeito, ou com menos de 32 caracteres.');
++  process.exit(1);
++}
++
++// [HARDENING] Rotas /api/github/* desativadas por defeito. Só ligam com LEGACY_GITHUB_ROUTES=on
++// e, mesmo assim, apenas para admin e para caminhos permitidos.
++const LEGACY_GITHUB_ENABLED = process.env.LEGACY_GITHUB_ROUTES === 'on';
++const SAFE_GITHUB_PATH = /^\/?assets\/(novels\/[A-Za-z0-9_-]{1,64}\/(index\.html|capitulo-\d{1,4}\.html|images\/[A-Za-z0-9._-]{1,120})|data\/obras\.json)$/;
++const SAFE_OBRA_ID = /^[A-Za-z0-9_-]{1,64}$/;
++const ALLOWED_IMAGE_MIME = ['image/jpeg', 'image/png', 'image/webp'];
++function isSafeGithubPath(p) {
++  return typeof p === 'string' && !p.includes('..') && !p.includes('\\') && SAFE_GITHUB_PATH.test(p);
++}
++function legacyGithubGuard(req, res, next) {
++  if (!LEGACY_GITHUB_ENABLED) {
++    return res.status(410).json({ success: false, error: 'Rota desativada por razões de segurança' });
++  }
++  if (!req.user || req.user.role !== 'admin') {
++    return res.status(403).json({ success: false, error: 'Acesso negado' });
++  }
++  next();
++}
++
++// [HARDENING] Limite simples de tentativas de login (em memória): 8 falhas / 10 min / IP.
++const loginFailures = new Map();
++function loginRateLimited(ip) {
++  const now = Date.now();
++  const entry = (loginFailures.get(ip) || []).filter(t => now - t < 10 * 60 * 1000);
++  loginFailures.set(ip, entry);
++  return entry.length >= 8;
++}
++function registerLoginFailure(ip) {
++  const list = loginFailures.get(ip) || [];
++  list.push(Date.now());
++  loginFailures.set(ip, list);
++}
+ const DATA_DIR = path.join(__dirname, 'data');
+ const USERS_FILE = path.join(DATA_DIR, 'users.json');
+ const OBRAS_FILE = path.join(DATA_DIR, 'obras.json');
+@@ -52,18 +93,20 @@
+     await fs.mkdir(DATA_DIR, { recursive: true });
+     
+     const defaultData = {
+-      [USERS_FILE]: [
+-        { 
+-          id: 1, 
+-          username: "admin", 
+-          password: await bcrypt.hash("admin123", saltRounds), 
+-          role: "admin", 
+-          displayName: "Administrador",
+-          avatar: "",
+-          bio: "",
+-          createdAt: new Date().toISOString()
+-        }
+-      ],
++      // [HARDENING] Sem password conhecida no código. O admin só é criado se
++      // BOOTSTRAP_ADMIN_PASSWORD estiver definida (mín. 12 caracteres).
++      [USERS_FILE]: (process.env.BOOTSTRAP_ADMIN_PASSWORD && process.env.BOOTSTRAP_ADMIN_PASSWORD.length >= 12)
++        ? [{
++            id: 1,
++            username: "admin",
++            password: await bcrypt.hash(process.env.BOOTSTRAP_ADMIN_PASSWORD, saltRounds),
++            role: "admin",
++            displayName: "Administrador",
++            avatar: "",
++            bio: "",
++            createdAt: new Date().toISOString()
++          }]
++        : [],
+       [OBRAS_FILE]: [],
+       [ACTIVITY_FILE]: []
+     };
+@@ -111,8 +154,12 @@
+ app.post('/api/login', async (req, res) => {
+   try {
+     const { username, password } = req.body;
++    const clientIp = req.ip || (req.socket && req.socket.remoteAddress) || 'unknown';
++    if (loginRateLimited(clientIp)) {
++      return res.status(429).json({ error: 'Demasiadas tentativas. Tente novamente mais tarde.' });
++    }
+     
+-    if (!username || !password) {
++    if (!username || !password || typeof username !== 'string' || typeof password !== 'string') {
+       return res.status(400).json({ error: 'Usuário e senha são obrigatórios' });
+     }
+ 
+@@ -120,11 +167,13 @@
+     const user = users.find(u => u.username === username);
+     
+     if (!user) {
++      registerLoginFailure(clientIp);
+       return res.status(401).json({ error: 'Credenciais inválidas' });
+     }
+ 
+     const match = await bcrypt.compare(password, user.password);
+     if (!match) {
++      registerLoginFailure(clientIp);
+       return res.status(401).json({ error: 'Credenciais inválidas' });
+     }
+ 
+@@ -825,9 +874,13 @@
+ });
+ 
+ // Rotas para integração com GitHub
+-app.post('/api/github/save-file', authenticateToken, async (req, res) => {
++app.post('/api/github/save-file', authenticateToken, legacyGithubGuard, async (req, res) => {
+   try {
+     const { path, content, message } = req.body;
++
++    if (!isSafeGithubPath(path)) {
++      return res.status(400).json({ success: false, error: 'Caminho não permitido' });
++    }
+     
+     if (!path || !content || !message) {
+       return res.status(400).json({ 
+@@ -907,10 +960,15 @@
+   }
+ });
+ 
+-app.post('/api/github/upload-image', authenticateToken, upload.single('file'), async (req, res) => {
++app.post('/api/github/upload-image', authenticateToken, legacyGithubGuard, upload.single('file'), async (req, res) => {
+   try {
+     const { obraId } = req.body;
+     const file = req.file;
++
++    if (file && (!ALLOWED_IMAGE_MIME.includes(file.mimetype) || !SAFE_OBRA_ID.test(String(obraId || '')))) {
++      await fs.unlink(file.path).catch(() => {});
++      return res.status(400).json({ success: false, error: 'Tipo de ficheiro ou obraId inválido' });
++    }
+     
+     if (!file) {
+       return res.status(400).json({ 

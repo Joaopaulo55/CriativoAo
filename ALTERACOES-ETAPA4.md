@@ -1,0 +1,104 @@
+# Ficheiros novos e alterados (ETAPA 4: identidade e interfaces)
+
+Aplicar por cima da entrega `criativoao-etapa3.zip` (descompactar na mesma pasta, aceitando substituir).
+Depois: `npm install`, `npm run typecheck`, `npm test`. Passos completos e checklist: `criativoao/docs/10-etapa4-identidade-e-interfaces.md`.
+Para ver os ecrãs sem instalar nada: abrir `criativoao/apps/web/preview/index.html` no browser.
+
+## Alterados (9)
+- criativoao/.env.example
+- criativoao/.gitignore
+- criativoao/README.md
+- criativoao/apps/api/package.json
+- criativoao/apps/api/src/lib/errors.ts
+- criativoao/apps/api/src/lib/passwords.ts
+- criativoao/apps/api/src/modules/auth/auth.service.ts
+- criativoao/apps/api/src/modules/auth/auth.validate.ts
+- criativoao/package.json
+
+## Novos (86)
+- criativoao/apps/web/.env.test
+- criativoao/apps/web/next.config.ts
+- criativoao/apps/web/package.json
+- criativoao/apps/web/postcss.config.cjs
+- criativoao/apps/web/public/icons/icon-192.png
+- criativoao/apps/web/public/icons/icon-512.png
+- criativoao/apps/web/public/icons/icon-maskable-512.png
+- criativoao/apps/web/public/manifest.webmanifest
+- criativoao/apps/web/scripts/build-icons.ts
+- criativoao/apps/web/scripts/build-preview.tsx
+- criativoao/apps/web/scripts/preview-lib.tsx
+- criativoao/apps/web/src/app/(auth)/entrar/page.tsx
+- criativoao/apps/web/src/app/(auth)/layout.tsx
+- criativoao/apps/web/src/app/(auth)/registo/page.tsx
+- criativoao/apps/web/src/app/(site)/conta/page.tsx
+- criativoao/apps/web/src/app/(site)/layout.tsx
+- criativoao/apps/web/src/app/(site)/page.tsx
+- criativoao/apps/web/src/app/apple-icon.png
+- criativoao/apps/web/src/app/crao/layout.tsx
+- criativoao/apps/web/src/app/crao/page.tsx
+- criativoao/apps/web/src/app/design/page.tsx
+- criativoao/apps/web/src/app/error.tsx
+- criativoao/apps/web/src/app/icon.svg
+- criativoao/apps/web/src/app/layout.tsx
+- criativoao/apps/web/src/app/not-found.tsx
+- criativoao/apps/web/src/components/Providers.tsx
+- criativoao/apps/web/src/components/StyleGuide.tsx
+- criativoao/apps/web/src/components/containers.tsx
+- criativoao/apps/web/src/components/screens.test.tsx
+- criativoao/apps/web/src/components/shell/CraoShell.tsx
+- criativoao/apps/web/src/components/shell/Nav.tsx
+- criativoao/apps/web/src/components/shell/SiteChrome.tsx
+- criativoao/apps/web/src/components/shell/ThemeToggle.tsx
+- criativoao/apps/web/src/components/ui/Button.tsx
+- criativoao/apps/web/src/components/ui/Display.tsx
+- criativoao/apps/web/src/components/ui/Feedback.tsx
+- criativoao/apps/web/src/components/ui/Fields.tsx
+- criativoao/apps/web/src/components/ui/Icon.tsx
+- criativoao/apps/web/src/components/ui/Link.tsx
+- criativoao/apps/web/src/components/ui/Logo.tsx
+- criativoao/apps/web/src/components/ui/logo.test.tsx
+- criativoao/apps/web/src/components/ui/ui.test.tsx
+- criativoao/apps/web/src/components/views/AccountView.tsx
+- criativoao/apps/web/src/components/views/CraoDashboardView.tsx
+- criativoao/apps/web/src/components/views/HomeView.tsx
+- criativoao/apps/web/src/features/auth/AuthProvider.tsx
+- criativoao/apps/web/src/features/auth/Guards.tsx
+- criativoao/apps/web/src/features/auth/auth-actions.ts
+- criativoao/apps/web/src/features/auth/auth-state.ts
+- criativoao/apps/web/src/features/auth/auth.test.ts
+- criativoao/apps/web/src/features/auth/forms.tsx
+- criativoao/apps/web/src/icons.test.ts
+- criativoao/apps/web/src/lib/api.ts
+- criativoao/apps/web/src/lib/cn.ts
+- criativoao/apps/web/src/lib/lib.test.ts
+- criativoao/apps/web/src/lib/nav.ts
+- criativoao/apps/web/src/lib/theme.ts
+- criativoao/apps/web/src/preview.test.tsx
+- criativoao/apps/web/src/quality.test.tsx
+- criativoao/apps/web/src/styles/globals.css
+- criativoao/apps/web/src/styles/tailwind-theme.json
+- criativoao/apps/web/src/styles/theme-css.test.ts
+- criativoao/apps/web/src/styles/tokens.css
+- criativoao/apps/web/src/test-utils/fixtures.tsx
+- criativoao/apps/web/src/test-utils/html.ts
+- criativoao/apps/web/tailwind.config.cjs
+- criativoao/apps/web/tsconfig.json
+- criativoao/apps/web/tsconfig.test.json
+- criativoao/docs/10-etapa4-identidade-e-interfaces.md
+- criativoao/packages/shared/package.json
+- criativoao/packages/shared/src/api-client.ts
+- criativoao/packages/shared/src/api-types.ts
+- criativoao/packages/shared/src/design/build-css.ts
+- criativoao/packages/shared/src/design/contrast.ts
+- criativoao/packages/shared/src/design/css.ts
+- criativoao/packages/shared/src/design/index.ts
+- criativoao/packages/shared/src/design/logo.ts
+- criativoao/packages/shared/src/design/tokens.ts
+- criativoao/packages/shared/src/index.ts
+- criativoao/packages/shared/src/paths.ts
+- criativoao/packages/shared/src/validation.ts
+- criativoao/packages/shared/test/api-client.test.ts
+- criativoao/packages/shared/test/design.test.ts
+- criativoao/packages/shared/test/paths.test.ts
+- criativoao/packages/shared/test/validation.test.ts
+- criativoao/packages/shared/tsconfig.json

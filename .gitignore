@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+certs/
+*.pem
+backup-*/
+.DS_Store
+coverage/
+apps/web/.next/
+apps/web/preview/
+next-env.d.ts
+*.tsbuildinfo

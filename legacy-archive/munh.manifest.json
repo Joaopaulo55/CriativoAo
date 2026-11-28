@@ -1,0 +1,262 @@
+{
+  "legacy_system": "site_repo",
+  "work_legacy_id": "MUNH",
+  "work_title": "Monstros que Usam Nomes Humanos",
+  "index_sha256": "75381b18f042ee2ad2aeb6114928b0359831aecb1f392e9fb19dbfa9891aca31",
+  "chapter_count": 10,
+  "chapters_listed_in_index": 9,
+  "chapters": [
+    {
+      "order": 0,
+      "source_file": "cap#U00edtulo-0.html",
+      "source_sha256": "32166521649e10de696dee5b8451d956e2dcb3cc990e0d0c7640151024918c75",
+      "source_bytes": 8225,
+      "title_tag": "Capítulo Agradecimentos – 🥲 - CriativoAo",
+      "h1_visible": "Capítulo Agradecimentos – 🥲",
+      "published_at_legacy": "19/06/2025",
+      "reading_minutes_legacy": 2,
+      "author_legacy": "João Paulo",
+      "index": null,
+      "inline_images": [],
+      "body_word_count": 243,
+      "body_text_sha256": "ba21c3f7bc05f6b87af57debd430d1f3e06613c705e4a5f59badab452738fc7a",
+      "anomalies": [
+        "não consta na lista de capítulos do index.html da obra",
+        "1 div(s) 'conteudo-capitulo' aninhado(s) (duplicação de markup)",
+        "emoji no título"
+      ]
+    },
+    {
+      "order": 1,
+      "source_file": "capitulo-1.html",
+      "source_sha256": "633de124ec556a1b41a42f2c865efbd3480077111da49291bc3e7eba7d226571",
+      "source_bytes": 9641,
+      "title_tag": "Capítulo 1: O Menino de Olhar Vazio - Monstros que Usam Nomes Humanos - CriativoAo",
+      "h1_visible": "Capítulo 1: O Menino de Olhar Vazio",
+      "published_at_legacy": "14/06/2025",
+      "reading_minutes_legacy": 8,
+      "author_legacy": "João Paulo",
+      "index": {
+        "index_number": "1",
+        "index_title": "Monstros que Usam Nomes Humanos",
+        "index_date": "2025-06-14"
+      },
+      "inline_images": [],
+      "body_word_count": 454,
+      "body_text_sha256": "0c45b1b3544434c2a81a34a272b0554988ce07efdc6d681c2c42358b85010c57",
+      "anomalies": [
+        "título no índice ('Monstros que Usam Nomes Humanos') difere do título do ficheiro ('O Menino de Olhar Vazio')",
+        "usa a tag inexistente <h> no corpo (títulos/separadores '***')"
+      ]
+    },
+    {
+      "order": 2,
+      "source_file": "capitulo-2.html",
+      "source_sha256": "a77c48eea6e8911cf3bb8f6c413fb61fb70622dae4b1d5c6330480a0394f8589",
+      "source_bytes": 10090,
+      "title_tag": "Capítulo 2: O Céu que Sangra - Monstros que Usam Nomes Humanos - CriativoAo",
+      "h1_visible": "Capítulo 1: O Menino de Olhar Vazio",
+      "published_at_legacy": "16/06/2025",
+      "reading_minutes_legacy": 8,
+      "author_legacy": "João Paulo",
+      "index": {
+        "index_number": "2",
+        "index_title": "O Céu que Sangra",
+        "index_date": "2025-06-16"
+      },
+      "inline_images": [],
+      "body_word_count": 559,
+      "body_text_sha256": "02f9f2e4c9b13b56d09801177433e3ffdca735c0b83dcda69a0e9b4dfbff1de5",
+      "anomalies": [
+        "h1 visível ('Capítulo 1: O Menino de Olhar Vazio') difere do <title> ('Capítulo 2: O Céu que Sangra - Monstros que Usam Nomes Humanos - CriativoAo')"
+      ]
+    },
+    {
+      "order": 3,
+      "source_file": "capitulo-3.html",
+      "source_sha256": "901aac44a3935853683e8a94214fde717e6505b7d917e203be874391a19e554f",
+      "source_bytes": 9139,
+      "title_tag": "Capítulo 3 – Septa Doloris - Monstros que Usam Nomes Humanos - CriativoAo",
+      "h1_visible": "Capítulo 3 – Septa Doloris",
+      "published_at_legacy": "16/06/2025",
+      "reading_minutes_legacy": 8,
+      "author_legacy": "João Paulo",
+      "index": {
+        "index_number": "3",
+        "index_title": "Septa Doloris",
+        "index_date": "2025-06-16"
+      },
+      "inline_images": [],
+      "body_word_count": 401,
+      "body_text_sha256": "9b51fe3f242edcd26a0df2af9c59ed21bcc2e9291269171edc1931d08cca2779",
+      "anomalies": []
+    },
+    {
+      "order": 4,
+      "source_file": "capitulo-4.html",
+      "source_sha256": "839ec198f203ee55c7e2e806c0a53f381140ccfdf818ae432c8567207416ae95",
+      "source_bytes": 11434,
+      "title_tag": "Capítulo 4 — As Missões dos Condenados (Parte 1) - Monstros que Usam Nomes Humanos - CriativoAo",
+      "h1_visible": "Capítulo 4 – As Missões dos Condenados",
+      "published_at_legacy": "17/06/2025",
+      "reading_minutes_legacy": 8,
+      "author_legacy": "João Paulo",
+      "index": {
+        "index_number": "4",
+        "index_title": "As Missões dos Condenados ",
+        "index_date": "2025-06-17"
+      },
+      "inline_images": [],
+      "body_word_count": 771,
+      "body_text_sha256": "447ed775bbf9b4189d66ecd947efe1c87e3bdba758fa0b6ad6031daf48d9a024",
+      "anomalies": [
+        "h1 visível ('Capítulo 4 – As Missões dos Condenados') difere do <title> ('Capítulo 4 — As Missões dos Condenados (Parte 1) - Monstros que Usam Nomes Humanos - CriativoAo')"
+      ]
+    },
+    {
+      "order": 5,
+      "source_file": "capitulo-5.html",
+      "source_sha256": "2a919cf6ea83f5f422827f9e3b9984027a3c54620416aa69ff6fc7d63f1c9d3a",
+      "source_bytes": 12426,
+      "title_tag": "Capítulo 5 — As Missões dos Condenados (Parte 2) - Monstros que Usam Nomes Humanos - CriativoAo",
+      "h1_visible": "Capítulo 5 – As Missões dos Condenados",
+      "published_at_legacy": "17/06/2025",
+      "reading_minutes_legacy": 8,
+      "author_legacy": "João Paulo",
+      "index": {
+        "index_number": "5",
+        "index_title": "A Canção dos Condenados",
+        "index_date": "2025-06-17"
+      },
+      "inline_images": [],
+      "body_word_count": 880,
+      "body_text_sha256": "26e156fff654bb1676034afe9ef4c3810a4db8453e637ade6ca0bae0db39f5da",
+      "anomalies": [
+        "h1 visível ('Capítulo 5 – As Missões dos Condenados') difere do <title> ('Capítulo 5 — As Missões dos Condenados (Parte 2) - Monstros que Usam Nomes Humanos - CriativoAo')",
+        "título no índice ('A Canção dos Condenados') difere do título do ficheiro ('As Missões dos Condenados (Parte 2)')"
+      ]
+    },
+    {
+      "order": 6,
+      "source_file": "capitulo-6.html",
+      "source_sha256": "b1ebd18c2d51ef88dd1009bd9c104fa070737f4fa0f2cb7cbc614485ebc021dd",
+      "source_bytes": 9511,
+      "title_tag": "Capítulo 6 — Quando o Último Opressor Cair (Parte 1) - Monstros que Usam Nomes Humanos - CriativoAo",
+      "h1_visible": "Capítulo 6 — Quando o Último Opressor Cair",
+      "published_at_legacy": "19/06/2025",
+      "reading_minutes_legacy": 8,
+      "author_legacy": "João Paulo",
+      "index": {
+        "index_number": "6",
+        "index_title": "Quando o Último Opressor Cair (Parte 1)",
+        "index_date": "2025-06-19"
+      },
+      "inline_images": [],
+      "body_word_count": 460,
+      "body_text_sha256": "060e6320513430a37c72ff6f539a79b9f9a516920b08d3d83411e38c696d2529",
+      "anomalies": []
+    },
+    {
+      "order": 7,
+      "source_file": "capitulo-7.html",
+      "source_sha256": "6dab3894cc6d167559941f0a07e89a9d80b76024bc23db5501dcef486754ccff",
+      "source_bytes": 9291,
+      "title_tag": "Capítulo 7 — Quando o Último Opressor Cair (Parte 2) - Monstros que Usam Nomes Humanos - CriativoAo",
+      "h1_visible": "Capítulo 7 — Quando o Último Opressor Cair",
+      "published_at_legacy": "19/06/2025",
+      "reading_minutes_legacy": 8,
+      "author_legacy": "João Paulo",
+      "index": {
+        "index_number": "7",
+        "index_title": "Quando o Último Opressor Cair (Parte 2)",
+        "index_date": "2025-06-19"
+      },
+      "inline_images": [],
+      "body_word_count": 427,
+      "body_text_sha256": "f70354b5856b768a58f4c5a2d935da38d4b9df1f56efc48784ef13fe85c7bff2",
+      "anomalies": []
+    },
+    {
+      "order": 8,
+      "source_file": "capitulo-8.html",
+      "source_sha256": "742745ee69d5a2c2ca73c2004fd935c42ba4bd3c71954e5ddff780770ee46c41",
+      "source_bytes": 9876,
+      "title_tag": "Capítulo 8 — Litania para um Deus Morto - Monstros que Usam Nomes Humanos - CriativoAo",
+      "h1_visible": "Capítulo 8 — Litania para um Deus Morto",
+      "published_at_legacy": "19/06/2025",
+      "reading_minutes_legacy": 8,
+      "author_legacy": "João Paulo",
+      "index": {
+        "index_number": "8",
+        "index_title": "Litania para um Deus Morto",
+        "index_date": "2025-06-19"
+      },
+      "inline_images": [],
+      "body_word_count": 514,
+      "body_text_sha256": "9b133c65a82441fd675aeb10546fbe090021eaaad17e20b57a847cbfe86d1e6a",
+      "anomalies": []
+    },
+    {
+      "order": 9,
+      "source_file": "capitulo-9.html",
+      "source_sha256": "1b27fc49ff1c84707941e595c0817caf5601f4a95a35ed978e17b2d192c01f85",
+      "source_bytes": 9269,
+      "title_tag": "Capítulo 9 — O Côro dos Inocentes - Monstros que Usam Nomes Humanos - CriativoAo",
+      "h1_visible": "Capítulo 9 — O Côro dos Inocentes",
+      "published_at_legacy": "19/06/2025",
+      "reading_minutes_legacy": 8,
+      "author_legacy": "João Paulo",
+      "index": {
+        "index_number": "9",
+        "index_title": "O Côro dos Inocentes",
+        "index_date": "2025-06-19"
+      },
+      "inline_images": [],
+      "body_word_count": 430,
+      "body_text_sha256": "52102c8fb8850d7e0aa05e2467331f00d38f40cf6fa55af15d55fad24a704be8",
+      "anomalies": []
+    }
+  ],
+  "images": [
+    {
+      "file": "Capa.png",
+      "sha256": "14e8ab7c1d35aa7f650c90caae0bc7b427be8864d340d66d0a06a56a57a19572",
+      "bytes": 1370300,
+      "mime": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "referenced_by_pages": true
+    },
+    {
+      "file": "Capa1.png",
+      "sha256": "6b6e5a4f82710ac568b7642f35e700ca7f06466c4777453b7d5ab11fe6e00838",
+      "bytes": 1424614,
+      "mime": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "referenced_by_pages": false
+    },
+    {
+      "file": "Capa3.png",
+      "sha256": "773b53d067f2aa0a4011b2b61f67245778b2f4b1f514ea83b28e1fea3336dc3b",
+      "bytes": 3129962,
+      "mime": "image/png",
+      "width": 1024,
+      "height": 1536,
+      "referenced_by_pages": false
+    },
+    {
+      "file": "Flux_Dev_Uma_cidade_destruda_ao_fundo_com_torres_gticas_queima_3.jpg",
+      "sha256": "b7264ad2e4ef45de21035389fbdf9531914e2d8f4074909e5bd0d0ad24ec164d",
+      "bytes": 859772,
+      "mime": "image/jpeg",
+      "width": 1120,
+      "height": 1120,
+      "referenced_by_pages": false
+    }
+  ],
+  "notes": [
+    "Anomalias são registadas, NÃO corrigidas: a migração preserva o conteúdo original.",
+    "No zip, o ficheiro do capítulo 0 aparece como 'cap#U00edtulo-0.html' (nome com 'í' mal codificado); no repositório original é 'capítulo-0.html'."
+  ]
+}

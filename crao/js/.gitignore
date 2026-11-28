@@ -1,8 +1,0 @@
-# Arquivos de ambiente
-.env
-.env.local
-.env*.local
-
-# Outros arquivos sensíveis (opcional)
-secrets/
-*.key

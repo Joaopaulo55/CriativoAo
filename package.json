@@ -1,0 +1,21 @@
+{
+  "name": "criativoao",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CriativoAO (leitura) + CRAO (estúdio): monorepo",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "migrate": "npm run migrate --workspace @criativoao/api --",
+    "preview": "npm run preview --workspace @criativoao/web",
+    "icons": "npm run icons --workspace @criativoao/web",
+    "tokens": "npm run tokens --workspace @criativoao/shared"
+  }
+}

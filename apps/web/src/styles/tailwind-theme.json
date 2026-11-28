@@ -1,0 +1,129 @@
+{
+  "_comment": "GERADO por build-css.ts a partir de tokens.ts. NÃO EDITAR.",
+  "colors": {
+    "transparent": "transparent",
+    "current": "currentColor",
+    "white": "#FFFFFF",
+    "terracota": {
+      "50": "#FBF3EE",
+      "100": "#F5E1D5",
+      "200": "#EBC3AA",
+      "300": "#E0A07C",
+      "400": "#D17F54",
+      "500": "#BE5F34",
+      "600": "#9F4A27",
+      "700": "#7E3A20",
+      "800": "#5C2B1A",
+      "900": "#3D1D12"
+    },
+    "marfim": {
+      "50": "#FDFBF6",
+      "100": "#FAF6EC",
+      "200": "#F3ECDC",
+      "300": "#E6DCC6",
+      "400": "#CFC2A5"
+    },
+    "dourado": {
+      "100": "#F8EFD0",
+      "200": "#F0E0A8",
+      "300": "#E9D08A",
+      "400": "#DDBB5E",
+      "500": "#C9A13B",
+      "600": "#A5812B",
+      "700": "#7F6322",
+      "800": "#5E4A1A"
+    },
+    "verde": {
+      "50": "#EDF4F1",
+      "100": "#D3E5DC",
+      "200": "#A8CBBB",
+      "300": "#78AB95",
+      "400": "#4B8A70",
+      "500": "#2F6E57",
+      "600": "#235744",
+      "700": "#1B4536",
+      "800": "#14342A",
+      "900": "#0E241C"
+    },
+    "grafite": {
+      "50": "#F4F4F3",
+      "100": "#E7E6E4",
+      "200": "#CFCDC9",
+      "300": "#ABA8A2",
+      "400": "#86837C",
+      "500": "#67645E",
+      "600": "#4E4C47",
+      "700": "#3A3935",
+      "800": "#272624",
+      "900": "#181716"
+    },
+    "rubi": {
+      "100": "#FBE4E1",
+      "300": "#F08A7E",
+      "700": "#A3271B",
+      "800": "#7A1D14",
+      "900": "#3A1410"
+    },
+    "bg": "rgb(var(--c-bg) / <alpha-value>)",
+    "surface": "rgb(var(--c-surface) / <alpha-value>)",
+    "surface2": "rgb(var(--c-surface2) / <alpha-value>)",
+    "ink": "rgb(var(--c-ink) / <alpha-value>)",
+    "ink-muted": "rgb(var(--c-ink-muted) / <alpha-value>)",
+    "border": "rgb(var(--c-border) / <alpha-value>)",
+    "border-strong": "rgb(var(--c-border-strong) / <alpha-value>)",
+    "ring": "rgb(var(--c-ring) / <alpha-value>)",
+    "link": "rgb(var(--c-link) / <alpha-value>)",
+    "primary": "rgb(var(--c-primary) / <alpha-value>)",
+    "primary-hover": "rgb(var(--c-primary-hover) / <alpha-value>)",
+    "on-primary": "rgb(var(--c-on-primary) / <alpha-value>)",
+    "primary-soft": "rgb(var(--c-primary-soft) / <alpha-value>)",
+    "on-primary-soft": "rgb(var(--c-on-primary-soft) / <alpha-value>)",
+    "accent": "rgb(var(--c-accent) / <alpha-value>)",
+    "on-accent": "rgb(var(--c-on-accent) / <alpha-value>)",
+    "gold": "rgb(var(--c-gold) / <alpha-value>)",
+    "on-gold": "rgb(var(--c-on-gold) / <alpha-value>)",
+    "danger": "rgb(var(--c-danger) / <alpha-value>)",
+    "danger-soft": "rgb(var(--c-danger-soft) / <alpha-value>)",
+    "on-danger-soft": "rgb(var(--c-on-danger-soft) / <alpha-value>)",
+    "success-soft": "rgb(var(--c-success-soft) / <alpha-value>)",
+    "on-success-soft": "rgb(var(--c-on-success-soft) / <alpha-value>)",
+    "warning-soft": "rgb(var(--c-warning-soft) / <alpha-value>)",
+    "on-warning-soft": "rgb(var(--c-on-warning-soft) / <alpha-value>)",
+    "nav-bg": "rgb(var(--c-nav-bg) / <alpha-value>)",
+    "nav-ink": "rgb(var(--c-nav-ink) / <alpha-value>)",
+    "nav-ink-muted": "rgb(var(--c-nav-ink-muted) / <alpha-value>)",
+    "nav-active-bg": "rgb(var(--c-nav-active-bg) / <alpha-value>)",
+    "overlay": "rgb(var(--c-overlay) / <alpha-value>)"
+  },
+  "fontFamily": {
+    "display": [
+      "\"Iowan Old Style\"",
+      "\"Palatino Linotype\"",
+      "Palatino",
+      "\"Book Antiqua\"",
+      "Georgia",
+      "\"Times New Roman\"",
+      "serif"
+    ],
+    "serif": [
+      "\"Iowan Old Style\"",
+      "\"Palatino Linotype\"",
+      "Palatino",
+      "\"Book Antiqua\"",
+      "Georgia",
+      "\"Times New Roman\"",
+      "serif"
+    ],
+    "sans": [
+      "ui-sans-serif",
+      "system-ui",
+      "-apple-system",
+      "\"Segoe UI\"",
+      "Roboto",
+      "\"Helvetica Neue\"",
+      "Arial",
+      "\"Noto Sans\"",
+      "sans-serif"
+    ]
+  }
+}

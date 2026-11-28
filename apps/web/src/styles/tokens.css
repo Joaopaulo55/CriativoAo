@@ -1,0 +1,214 @@
+/* GERADO por packages/shared/src/design/build-css.ts a partir de tokens.ts. NÃO EDITAR À MÃO: npm run tokens --workspace @criativoao/shared */
+:root {
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+:root,
+[data-app="criativoao"] {
+  color-scheme: light;
+  --c-bg: 253 251 246;
+  --c-surface: 255 255 255;
+  --c-surface2: 250 246 236;
+  --c-ink: 24 23 22;
+  --c-ink-muted: 78 76 71;
+  --c-border: 230 220 198;
+  --c-border-strong: 134 131 124;
+  --c-ring: 190 95 52;
+  --c-link: 126 58 32;
+  --c-primary: 159 74 39;
+  --c-primary-hover: 126 58 32;
+  --c-on-primary: 255 255 255;
+  --c-primary-soft: 251 243 238;
+  --c-on-primary-soft: 92 43 26;
+  --c-accent: 35 87 68;
+  --c-on-accent: 255 255 255;
+  --c-gold: 221 187 94;
+  --c-on-gold: 24 23 22;
+  --c-danger: 163 39 27;
+  --c-danger-soft: 251 228 225;
+  --c-on-danger-soft: 122 29 20;
+  --c-success-soft: 211 229 220;
+  --c-on-success-soft: 20 52 42;
+  --c-warning-soft: 248 239 208;
+  --c-on-warning-soft: 94 74 26;
+  --c-nav-bg: 253 251 246;
+  --c-nav-ink: 24 23 22;
+  --c-nav-ink-muted: 78 76 71;
+  --c-nav-active-bg: 245 225 213;
+  --c-overlay: 24 23 22;
+}
+
+[data-app="crao"] {
+  color-scheme: light;
+  --c-bg: 244 244 243;
+  --c-surface: 255 255 255;
+  --c-surface2: 231 230 228;
+  --c-ink: 24 23 22;
+  --c-ink-muted: 78 76 71;
+  --c-border: 231 230 228;
+  --c-border-strong: 134 131 124;
+  --c-ring: 47 110 87;
+  --c-link: 27 69 54;
+  --c-primary: 35 87 68;
+  --c-primary-hover: 27 69 54;
+  --c-on-primary: 255 255 255;
+  --c-primary-soft: 237 244 241;
+  --c-on-primary-soft: 20 52 42;
+  --c-accent: 159 74 39;
+  --c-on-accent: 255 255 255;
+  --c-gold: 221 187 94;
+  --c-on-gold: 24 23 22;
+  --c-danger: 163 39 27;
+  --c-danger-soft: 251 228 225;
+  --c-on-danger-soft: 122 29 20;
+  --c-success-soft: 211 229 220;
+  --c-on-success-soft: 20 52 42;
+  --c-warning-soft: 248 239 208;
+  --c-on-warning-soft: 94 74 26;
+  --c-nav-bg: 20 52 42;
+  --c-nav-ink: 250 246 236;
+  --c-nav-ink-muted: 211 229 220;
+  --c-nav-active-bg: 27 69 54;
+  --c-overlay: 24 23 22;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]),
+  :root:not([data-theme="light"]) [data-app="criativoao"] {
+    color-scheme: dark;
+    --c-bg: 24 23 22;
+    --c-surface: 39 38 36;
+    --c-surface2: 58 57 53;
+    --c-ink: 250 246 236;
+    --c-ink-muted: 207 205 201;
+    --c-border: 58 57 53;
+    --c-border-strong: 134 131 124;
+    --c-ring: 224 160 124;
+    --c-link: 224 160 124;
+    --c-primary: 209 127 84;
+    --c-primary-hover: 224 160 124;
+    --c-on-primary: 24 23 22;
+    --c-primary-soft: 61 29 18;
+    --c-on-primary-soft: 245 225 213;
+    --c-accent: 120 171 149;
+    --c-on-accent: 24 23 22;
+    --c-gold: 221 187 94;
+    --c-on-gold: 24 23 22;
+    --c-danger: 240 138 126;
+    --c-danger-soft: 58 20 16;
+    --c-on-danger-soft: 251 228 225;
+    --c-success-soft: 20 52 42;
+    --c-on-success-soft: 211 229 220;
+    --c-warning-soft: 94 74 26;
+    --c-on-warning-soft: 248 239 208;
+    --c-nav-bg: 24 23 22;
+    --c-nav-ink: 250 246 236;
+    --c-nav-ink-muted: 207 205 201;
+    --c-nav-active-bg: 61 29 18;
+    --c-overlay: 24 23 22;
+  }
+  :root:not([data-theme="light"]) [data-app="crao"] {
+    color-scheme: dark;
+    --c-bg: 24 23 22;
+    --c-surface: 39 38 36;
+    --c-surface2: 58 57 53;
+    --c-ink: 244 244 243;
+    --c-ink-muted: 207 205 201;
+    --c-border: 58 57 53;
+    --c-border-strong: 134 131 124;
+    --c-ring: 120 171 149;
+    --c-link: 168 203 187;
+    --c-primary: 120 171 149;
+    --c-primary-hover: 168 203 187;
+    --c-on-primary: 24 23 22;
+    --c-primary-soft: 20 52 42;
+    --c-on-primary-soft: 211 229 220;
+    --c-accent: 209 127 84;
+    --c-on-accent: 24 23 22;
+    --c-gold: 221 187 94;
+    --c-on-gold: 24 23 22;
+    --c-danger: 240 138 126;
+    --c-danger-soft: 58 20 16;
+    --c-on-danger-soft: 251 228 225;
+    --c-success-soft: 20 52 42;
+    --c-on-success-soft: 211 229 220;
+    --c-warning-soft: 94 74 26;
+    --c-on-warning-soft: 248 239 208;
+    --c-nav-bg: 14 36 28;
+    --c-nav-ink: 250 246 236;
+    --c-nav-ink-muted: 168 203 187;
+    --c-nav-active-bg: 20 52 42;
+    --c-overlay: 24 23 22;
+  }
+}
+
+:root[data-theme="dark"],
+:root[data-theme="dark"] [data-app="criativoao"] {
+  color-scheme: dark;
+  --c-bg: 24 23 22;
+  --c-surface: 39 38 36;
+  --c-surface2: 58 57 53;
+  --c-ink: 250 246 236;
+  --c-ink-muted: 207 205 201;
+  --c-border: 58 57 53;
+  --c-border-strong: 134 131 124;
+  --c-ring: 224 160 124;
+  --c-link: 224 160 124;
+  --c-primary: 209 127 84;
+  --c-primary-hover: 224 160 124;
+  --c-on-primary: 24 23 22;
+  --c-primary-soft: 61 29 18;
+  --c-on-primary-soft: 245 225 213;
+  --c-accent: 120 171 149;
+  --c-on-accent: 24 23 22;
+  --c-gold: 221 187 94;
+  --c-on-gold: 24 23 22;
+  --c-danger: 240 138 126;
+  --c-danger-soft: 58 20 16;
+  --c-on-danger-soft: 251 228 225;
+  --c-success-soft: 20 52 42;
+  --c-on-success-soft: 211 229 220;
+  --c-warning-soft: 94 74 26;
+  --c-on-warning-soft: 248 239 208;
+  --c-nav-bg: 24 23 22;
+  --c-nav-ink: 250 246 236;
+  --c-nav-ink-muted: 207 205 201;
+  --c-nav-active-bg: 61 29 18;
+  --c-overlay: 24 23 22;
+}
+
+:root[data-theme="dark"] [data-app="crao"] {
+  color-scheme: dark;
+  --c-bg: 24 23 22;
+  --c-surface: 39 38 36;
+  --c-surface2: 58 57 53;
+  --c-ink: 244 244 243;
+  --c-ink-muted: 207 205 201;
+  --c-border: 58 57 53;
+  --c-border-strong: 134 131 124;
+  --c-ring: 120 171 149;
+  --c-link: 168 203 187;
+  --c-primary: 120 171 149;
+  --c-primary-hover: 168 203 187;
+  --c-on-primary: 24 23 22;
+  --c-primary-soft: 20 52 42;
+  --c-on-primary-soft: 211 229 220;
+  --c-accent: 209 127 84;
+  --c-on-accent: 24 23 22;
+  --c-gold: 221 187 94;
+  --c-on-gold: 24 23 22;
+  --c-danger: 240 138 126;
+  --c-danger-soft: 58 20 16;
+  --c-on-danger-soft: 251 228 225;
+  --c-success-soft: 20 52 42;
+  --c-on-success-soft: 211 229 220;
+  --c-warning-soft: 94 74 26;
+  --c-on-warning-soft: 248 239 208;
+  --c-nav-bg: 14 36 28;
+  --c-nav-ink: 250 246 236;
+  --c-nav-ink-muted: 168 203 187;
+  --c-nav-active-bg: 20 52 42;
+  --c-overlay: 24 23 22;
+}

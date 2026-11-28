@@ -1,0 +1,23 @@
+{
+  "name": "@criativoao/shared",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Código partilhado entre API, web e (futuramente) mobile: validação, cliente HTTP, tipos do contrato, design tokens. Sem dependências de runtime.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./design": "./src/design/index.ts"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "tokens": "node src/design/build-css.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.0"
+  }
+}
